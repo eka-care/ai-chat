@@ -167,6 +167,7 @@ class MatrixHttpClient(
         val JSON = "application/json".toMediaType()
 
         fun defaultOkHttp(): OkHttpClient = OkHttpClient.Builder()
+            .addInterceptor(MatrixClientId)
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
